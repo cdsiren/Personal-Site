@@ -71,6 +71,22 @@ const ReadingList = [
     topic: "Economics",
     slug: "https://dl.acm.org/doi/pdf/10.5555/2456719.2456923",
   },
+  {
+    title: "The Financial Mathematics of Market Liquidity",
+    date: "2016",
+    author: "Olivier Guéant",
+    excerpt: `This book is among the first to present the mathematical models most commonly used to solve optimal execution problems and market making problems in finance. It presents a general modeling framework for optimal execution problems, inspired from the Almgren-Chriss approach, and then demonstrates the use of that framework across a wide range of areas: the pricing of block trades, the pricing and hedging of options when liquidity matters, and the management of complex share buy-back contracts.`,
+    topic: "Market Making",
+    slug: "https://www.routledge.com/The-Financial-Mathematics-of-Market-Liquidity-From-Optimal-Execution-to/Gueant/p/book/9781498725477",
+  },
+  {
+    title: "Trades, Quotes and Prices",
+    date: "2018",
+    author: "Bouchaud, Bonart, Donier & Gould",
+    excerpt: `A market-maker knows the price of everything and the value of nothing. Since the conditional expectation of all future traded prices is equal to the last traded price, this is true in particular for the expectation of the next traded price at the bid and the next traded price at the ask. Therefore, although the next trade may happen either at the bid or at the ask, these two prices must both on average equal the last price, which is a surprising result given that the bid is below the ask at all times!`,
+    topic: "Market Making",
+    slug: "https://www.cambridge.org/core/books/trades-quotes-and-prices/029A71078EE4C41C0D5D4574211AB1B5",
+  },
 ]
 
 export default ReadingList;

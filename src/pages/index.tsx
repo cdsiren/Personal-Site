@@ -4,7 +4,6 @@ import BlogPosts from '../components/blog-posts/blog-posts';
 import Intro from '../components/intro';
 import About from '../components/about';
 import Readings from '../components/reading-list';
-import { getLastRelease } from '../lib/getLastRelease';
 import { getLastBlock } from '../lib/getLastBlock';
 import Navbar from '../components/Navbar';
 import Meta from '../components/meta';
@@ -15,11 +14,10 @@ import { getCleanSanity } from '../lib/sanity/sanityPosts';
 
 type Props = {
   allPosts: SanityPost[],
-  decentNft: any,
   blockNumber: number,
 }
 
-export default function Index({ allPosts, decentNft, blockNumber }: Props) {
+export default function Index({ allPosts, blockNumber }: Props) {
   const posts = allPosts;
   const [active, setActive] = useState('Work');
   const [cleanPosts, setCleanPosts] = useState<CleanSanityPost[]>([]);
@@ -51,7 +49,7 @@ export default function Index({ allPosts, decentNft, blockNumber }: Props) {
       <Layout>
         <div className='relative'>
           <div id='intro'>
-            <Intro nft={decentNft} block={blockNumber} />
+            <Intro block={blockNumber} />
           </div>
           <div id='navbar' className='absolute bottom-0 w-full'>
             <Navbar className="sticky bottom-0" active={active} setActive={setActive} smoothScroll={smoothScroll} />
@@ -67,7 +65,6 @@ export default function Index({ allPosts, decentNft, blockNumber }: Props) {
 }
 
 export const getStaticProps = async () => {
-  const decentNft = await getLastRelease();
   const blockNumber = await getLastBlock();
 
   const allPosts = await sanityClient.fetch(`*[_type == "post"]`);
@@ -75,7 +72,6 @@ export const getStaticProps = async () => {
   return {
     props: { 
       allPosts,
-      decentNft,
       blockNumber,
     },
     revalidate: 13
